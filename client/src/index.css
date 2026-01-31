@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark Automotive Theme */
+  --background: 220 13% 10%; /* #16181D - Deep dark */
+  --foreground: 0 0% 100%;   /* #FFFFFF - White */
+  
+  /* Primary - Bogdan Yellow */
+  --primary: 48 89% 50%;     /* #F1C40F */
+  --primary-foreground: 220 13% 10%;
+  
+  /* Secondary - Dashboard Gray */
+  --secondary: 215 14% 34%;  /* #4B5563 */
+  --secondary-foreground: 0 0% 100%;
+  
+  /* Card/Panel Backgrounds */
+  --card: 220 13% 14%;       /* #1F2228 */
+  --card-foreground: 0 0% 100%;
+  
+  --muted: 217 19% 27%;
+  --muted-foreground: 215 20% 65%;
+  
+  --accent: 48 89% 50%;
+  --accent-foreground: 220 13% 10%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  
+  --border: 217 19% 20%;
+  --input: 217 19% 20%;
+  --ring: 48 89% 50%;
+  
+  --radius: 0.75rem;
+  
+  /* Fonts */
+  --font-display: 'Exo 2', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(241, 196, 15, 0.5);
+  }
+  
+  .glass-panel {
+    @apply bg-card/80 backdrop-blur-md border border-white/5 shadow-xl;
+  }
+  
+  .bogdan-gradient {
+    background: linear-gradient(135deg, rgba(241, 196, 15, 0.1) 0%, rgba(22, 24, 29, 0) 100%);
+  }
+}
+
+/* Custom Scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
